@@ -1,3 +1,5 @@
-# Étape 1 : test matériel
+# Voyant : format de commande (écriture corrigée dans src/voyant_teams/hid_driver.py)
 busylight-core>=2.5,<3
 hidapi>=0.14
+# API locale de Teams (WebSocket 127.0.0.1 uniquement)
+websockets>=13

@@ -33,6 +33,18 @@ Le voyant ignore alors la commande sans erreur. Le projet utilise donc
 `voyant_teams.hid_driver.StatusIndicatorCorrige`, qui garde le format de commande de la
 bibliothèque mais envoie 9 octets et vérifie que l'écriture est complète.
 
+## Étape 2 — Diagnostic Teams
+
+```powershell
+git pull
+.\.venv\Scripts\pip.exe install -r requirements.txt
+.\.venv\Scripts\python.exe tools\diagnostic.py
+```
+
+Options : `--process`, `--registry [--watch N]`, `--teams-api [--seconds N] [--pair]`.
+`--pair` demande l'appairage à Teams pendant une réunion : acceptez la fenêtre de Teams ;
+le token est enregistré dans `%APPDATA%\VoyantTeams\config.json`.
+
 ## Tests (sans voyant)
 
 ```powershell
