@@ -3,3 +3,6 @@ busylight-core>=2.5,<3
 hidapi>=0.14
 # API locale de Teams (WebSocket 127.0.0.1 uniquement)
 websockets>=13
+# Détection d'usage du micro (sessions audio Windows)
+pycaw>=20240210; sys_platform == "win32"
+psutil>=5.9
