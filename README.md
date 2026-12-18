@@ -24,3 +24,18 @@ Copiez toute la sortie de la console et renvoyez-la.
 
 Si `Activate.ps1` est bloqué par la stratégie d'exécution, utilisez directement
 `.\.venv\Scripts\python.exe tools\hardware_test.py` (après `.\.venv\Scripts\pip.exe install -r requirements.txt`).
+
+### Correctif Windows (constaté à l'étape 1)
+
+`busylight-core` 2.5.0 envoie un paquet de 10 octets sous Windows alors que le voyant
+attend exactement 9 octets (`OutputReportByteLength = 9`, mesuré avec `tools/hid_probe.py`).
+Le voyant ignore alors la commande sans erreur. Le projet utilise donc
+`voyant_teams.hid_driver.StatusIndicatorCorrige`, qui garde le format de commande de la
+bibliothèque mais envoie 9 octets et vérifie que l'écriture est complète.
+
+## Tests (sans voyant)
+
+```powershell
+.\.venv\Scripts\pip.exe install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest
+```

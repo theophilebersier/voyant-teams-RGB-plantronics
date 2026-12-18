@@ -3,7 +3,7 @@
 Ce script :
 1. vérifie si l'application officielle Plantronics/Poly tourne (conflit possible) ;
 2. liste les périphériques HID Plantronics (VID 0x047F) vus par Windows ;
-3. ouvre le voyant via busylight-core et le passe en rouge, vert, bleu,
+3. ouvre le voyant (format busylight-core, écriture corrigée) et le passe en rouge, vert, bleu,
    teste l'atténuation (dim), puis l'éteint.
 
 Lancement (depuis la racine du projet, venv activé) :
@@ -18,6 +18,10 @@ import platform
 import subprocess
 import sys
 import time
+from pathlib import Path
+
+# Permet d'importer le paquet du projet (src/voyant_teams) sans installation.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 VID_PLANTRONICS = 0x047F
 PID_STATUS_INDICATOR = 0xD005
@@ -108,7 +112,10 @@ def tester_voyant() -> bool:
     section("3. Pilotage du voyant via busylight-core")
     try:
         import busylight_core
-        from busylight_core import NoLightsFoundError, StatusIndicator
+        from busylight_core import NoLightsFoundError
+
+        # Pilote corrigé : busylight-core envoie 10 octets sous Windows au lieu de 9.
+        from voyant_teams.hid_driver import StatusIndicatorCorrige as StatusIndicator
     except ImportError as erreur:
         print(f"busylight-core introuvable : {erreur}")
         return False
@@ -134,6 +141,7 @@ def tester_voyant() -> bool:
         ("VERT", (0, 255, 0)),
         ("BLEU", (0, 0, 255)),
         ("JAUNE (rouge + vert)", (255, 255, 0)),
+        ("VIOLET (rouge + bleu)", (255, 0, 255)),
         ("BLANC", (255, 255, 255)),
     ]
     try:
